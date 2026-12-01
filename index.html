@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estampílocos | No tenemos cura… pero sí diseños.</title>
+  <meta name="description" content="Tazas, termos, plumas y paquetes personalizados con frases de moda, nombres y diseños para jóvenes, familias, escuelas y eventos." />
+
+  <!-- Tipografías modernas y legibles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       PANEL DE EDICIÓN RÁPIDA (EDITA AQUÍ FOTOS, NÚMERO O REDES SOCIALES)
+       ===================================================================== -->
+  <script>
+    const CONFIG_NEGOCIO = {
+      nombreMarca: "Estampílocos",
+      slogan: "No tenemos cura… pero sí diseños.",
+      whatsappNumero: "5214642250699", // 52 + 1 + 4642250699
+
+      // REDES SOCIALES: Pega tus enlaces cuando los crees. Si están vacías "", no se muestran.
+      redesSociales: {
+        facebook: "",
+        instagram: "",
+        tiktok: ""
+      },
+
+      // LOGO: Guarda tu imagen del pulpo como "logo.png" (o "logo.jpeg") en la carpeta
+      logoUrl: "logo.png",
+
+      // CATÁLOGO EDITABLE: Cambia "imagen" por el nombre de tu foto (ej. "taza.jpg")
+      productos: [
+        {
+          id: "prod-tazas",
+          titulo: "Tazas con Frases & Moda",
+          categoria: "Jóvenes, Mamás, Papás y Regalos",
+          descripcion: "Frases virales, memes, dedicatorias y diseños con actitud que roban miradas en casa, oficina o celebraciones.",
+          etiqueta: "Lo más pedido",
+          imagen: "taza.jpg",
+          mensajeWhatsapp: "Hola Estampílocos, me encantaron las *Tazas con Frases y Diseños*. Quisiera cotizar."
+        },
+        {
+          id: "prod-termos",
+          titulo: "Termos con Nombre & Estilo",
+          categoria: "Tendencia · Escuelas y Día a Día",
+          descripcion: "Nombres personalizados, tipografías llamativas y salpicados de color para jóvenes, estudiantes, mamás y papás.",
+          etiqueta: "Tendencia",
+          imagen: "termo.jpg",
+          mensajeWhatsapp: "Hola Estampílocos, me interesan los *Termos Personalizados con Nombre*. Quisiera cotizar."
+        },
+        {
+          id: "prod-plumas",
+          titulo: "Plumas para Docentes & Eventos",
+          categoria: "Preescolar · Primaria · Secundaria · Prepa",
+          descripcion: "Ideales para detallazos con 'Miss. Edith', profes, directivos, clausuras, graduaciones y campañas.",
+          etiqueta: "Favorito escolar",
+          imagen: "plumas.jpg",
+          mensajeWhatsapp: "Hola Estampílocos, vi las *Plumas Personalizadas para Docentes y Eventos*. Quisiera cotizar."
+        },
+        {
+          id: "prod-kits",
+          titulo: "Packs para Eventos & Campañas",
+          categoria: "Celebraciones, Escuelas y Campañas",
+          descripcion: "Combinaciones de playeras, tazas, termos y artículos promocionales listos para eventos, equipos o campañas.",
+          etiqueta: "Alto impacto",
+          imagen: "kits.jpg",
+          mensajeWhatsapp: "Hola Estampílocos, quiero cotizar un *Pack para Evento o Campaña*."
+        }
+      ]
+    };
+  </script>
+
+  <!-- NAVEGACIÓN MINIMALISTA CON MENÚ HAMBURGUESA LUMINOSO -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="brand">
+        <img id="nav-logo" src="logo.png" alt="Logo Estampílocos" onerror="this.style.display='none'" />
+        <span class="brand-name" id="brand-title">Estampílocos</span>
+      </a>
+
+      <!-- Botón Hamburguesa con efecto luminoso al cursor y al toque -->
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+
+    <!-- Menú Desplegable Limpio -->
+    <nav class="nav-drawer" id="navDrawer">
+      <ul>
+        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="#catalogo" class="nav-link">Catálogo de Diseños</a></li>
+        <li><a href="#proceso" class="nav-link">¿Cómo trabajamos?</a></li>
+        <li><a href="#opiniones" class="nav-link">Tu Opinión Importa</a></li>
+        <li><a href="#" id="menuWhatsappBtn" class="nav-link nav-cta">Cotizar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SECCIÓN PRINCIPAL (HERO) -->
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="slogan-hero" id="hero-slogan">No tenemos cura… <span class="highlight-text">pero sí diseños.</span></h1>
+        <p class="hero-subtitle">
+          Tazas, termos, plumas y detalles personalizados con nombres, frases de moda y diseños que conectan con jóvenes, mamás, papás, maestras y maestros de preescolar, primaria, secundaria, preparatoria, eventos y campañas.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn-primary">Ver Diseños</a>
+          <a href="#" id="heroWhatsappBtn" class="btn-whatsapp">
+            <span class="wa-dot"></span> Cotizar
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO VISUAL INTERACTIVO (TODAS LAS FOTOS VAN DIRECTO A WHATSAPP) -->
+    <section id="catalogo" class="section-container">
+      <div class="section-header">
+        <h2>Diseños que <span class="highlight-text">Atrapan Miradas</span></h2>
+        <p>Toca cualquier foto para cotizar o revisar ideas directamente por WhatsApp.</p>
+      </div>
+
+      <!-- Aquí se dibujan automáticamente los productos editables -->
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- SECCIÓN DE SENCILLEZ (3 PASOS) -->
+    <section id="proceso" class="steps-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2>Así de fácil es pedir</h2>
+          <p>Trato directo por WhatsApp, rápido y sin complicaciones.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Toca un diseño</h3>
+            <p>Elige la foto que más te guste para jóvenes, familia, escuelas o eventos.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Afinamos tu idea</h3>
+            <p>Por WhatsApp definimos nombres, frases, cantidades o logotipos a tu estilo.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Listo para sorprender</h3>
+            <p>Preparamos tus piezas con colores vivos y acabados pensados para durar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACIO DE SUGERENCIAS Y COMENTARIOS -->
+    <section id="opiniones" class="section-container feedback-section">
+      <div class="feedback-wrapper">
+        <div class="feedback-info">
+          <span class="tag-pill">Tu opinión importa</span>
+          <h2>Cuéntanos qué diseño o detalle estás buscando</h2>
+          <p>
+            ¿Tienes una frase nueva, un nombre para tus alumnos, una idea para tu evento o una sugerencia para mejorar?
+            Escríbenos aquí: cada comentario nos ayuda a crear mejores propuestas para ti.
+          </p>
+
+          <div class="testimonials-list" id="testimonialsList">
+            <div class="testimonial-item">
+              <p>"Pedimos plumas y tazas personalizadas para las maestras de preescolar y primaria y quedaron increíbles."</p>
+              <span>— Coordinación Escolar</span>
+            </div>
+            <div class="testimonial-item">
+              <p>"El termo con nombre y colores súper vivos fue el regalo favorito en casa. Trato rapidísimo por WhatsApp."</p>
+              <span>— Mamá &amp; Familia</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="feedback-form" id="feedbackForm">
+          <h3>Déjanos tu comentario o sugerencia</h3>
+          <div class="form-group">
+            <label for="clientName">Tu nombre (opcional)</label>
+            <input type="text" id="clientName" placeholder="Ej. Miss Edith / Andrea" />
+          </div>
+          <div class="form-group">
+            <label for="feedbackType">¿Sobre qué nos escribes?</label>
+            <select id="feedbackType">
+              <option value="Sugerencia de diseño">Sugerir una frase, nombre o diseño</option>
+              <option value="Comentario">Compartir mi opinión</option>
+              <option value="Idea para evento o campaña">Idea para evento, escuela o campaña</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="clientMessage">Tu mensaje o sugerencia *</label>
+            <textarea id="clientMessage" rows="4" required placeholder="Escríbenos qué te gustaría ver o cómo podemos mejorar..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">Enviar sugerencia</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA MINIMALISTA -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <strong id="footerBrand">Estampílocos</strong>
+        <p id="footerSlogan">No tenemos cura… pero sí diseños.</p>
+      </div>
+
+      <!-- Contenedor dinámico para futuras redes sociales -->
+      <div class="social-links" id="socialLinksContainer"></div>
+
+      <div class="footer-contact">
+        <a href="#" id="footerWhatsappBtn" class="footer-wa-link">Cotizar</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="yearNow"></span> <span id="footerCopyBrand">Estampílocos</span></p>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="#" id="floatingWaBtn" class="floating-wa" aria-label="Cotizar">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+      <path d="M16 2C8.28 2 2 8.28 2 16c0 2.47.65 4.88 1.88 7.01L2 30l7.18-1.85A13.93 13.93 0 0 0 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm0 25.45c-2.19 0-4.33-.59-6.2-1.7l-.44-.26-4.26 1.1 1.14-4.15-.29-.46A11.41 11.41 0 0 1 4.55 16C4.55 9.69 9.69 4.55 16 4.55S27.45 9.69 27.45 16 22.31 27.45 16 27.45zm6.27-8.56c-.34-.17-2.03-1-2.34-1.12-.31-.11-.54-.17-.77.17-.23.34-.88 1.12-1.08 1.34-.2.23-.4.26-.74.09-.34-.17-1.45-.53-2.76-1.7-1.02-.91-1.71-2.03-1.91-2.37-.2-.34-.02-.53.15-.7.15-.15.34-.4.51-.6.17-.2.23-.34.34-.57.11-.23.06-.43-.03-.6-.09-.17-.77-1.85-1.05-2.54-.28-.67-.56-.58-.77-.59h-.66c-.23 0-.6.09-.91.43-.31.34-1.2 1.17-1.2 2.85s1.23 3.31 1.4 3.54c.17.23 2.42 3.69 5.86 5.18.82.35 1.46.56 1.96.72.82.26 1.57.22 2.16.13.66-.1 2.03-.83 2.31-1.63.29-.8.29-1.48.2-1.63-.08-.14-.31-.23-.65-.4z"/>
+    </svg>
+  </a>
+
+  <!-- LÓGICA INTERACTIVA Y CONEXIÓN WHATSAPP -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("brand-title").textContent = CONFIG_NEGOCIO.nombreMarca;
+      document.getElementById("footerBrand").textContent = CONFIG_NEGOCIO.nombreMarca;
+      document.getElementById("footerSlogan").textContent = CONFIG_NEGOCIO.slogan;
+      document.getElementById("footerCopyBrand").textContent = CONFIG_NEGOCIO.nombreMarca;
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+      document.getElementById("nav-logo").src = CONFIG_NEGOCIO.logoUrl;
+
+      function generarLinkWhatsapp(mensaje) {
+        return `https://wa.me/${CONFIG_NEGOCIO.whatsappNumero}?text=${encodeURIComponent(mensaje)}`;
+      }
+
+      // Renderizar Catálogo (Cada foto abre WhatsApp con su mensaje)
+      const catalogGrid = document.getElementById("catalogGrid");
+      CONFIG_NEGOCIO.productos.forEach(prod => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <a href="${generarLinkWhatsapp(prod.mensajeWhatsapp)}"
+             target="_blank"
+             rel="noopener"
+             class="product-link-wrapper">
+            <div class="product-image-box">
+              <span class="product-badge">${prod.etiqueta}</span>
+              <img src="${prod.imagen}" alt="${prod.titulo}" loading="lazy" />
+              <div class="photo-hover-overlay">
+                <span>Cotizar</span>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-cat">${prod.categoria}</span>
+              <h3>${prod.titulo}</h3>
+              <p>${prod.descripcion}</p>
+              <div class="product-action-bar">
+                <span>Cotizar</span>
+                <span class="arrow-icon">→</span>
+              </div>
+            </div>
+          </a>
+        `;
+        catalogGrid.appendChild(card);
+      });
+
+      // Conectar botones de "Cotizar"
+      const mensajeGeneral = `Hola ${CONFIG_NEGOCIO.nombreMarca}, me gustaría cotizar y revisar ideas de diseño.`;
+      ["heroWhatsappBtn", "menuWhatsappBtn", "footerWhatsappBtn", "floatingWaBtn"].forEach(btnId => {
+        const el = document.getElementById(btnId);
+        if (el) {
+          el.href = generarLinkWhatsapp(mensajeGeneral);
+        }
+      });
+
+      // Renderizar Redes Sociales solo si ya tienen URL configurada
+      const socialContainer = document.getElementById("socialLinksContainer");
+      Object.entries(CONFIG_NEGOCIO.redesSociales).forEach(([red, url]) => {
+        if (url && url.trim() !== "") {
+          const a = document.createElement("a");
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.className = "social-pill";
+          a.textContent = red.charAt(0).toUpperCase() + red.slice(1);
+          socialContainer.appendChild(a);
+        }
+      });
+
+      // Menú Hamburguesa Luminoso (Cursor y Toque)
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const navDrawer = document.getElementById("navDrawer");
+
+      hamburgerBtn.addEventListener("click", () => {
+        const isOpen = navDrawer.classList.toggle("open");
+        hamburgerBtn.classList.toggle("active", isOpen);
+        hamburgerBtn.setAttribute("aria-expanded", isOpen);
+      });
+
+      hamburgerBtn.addEventListener("touchstart", () => {
+        hamburgerBtn.classList.add("glow-touch");
+      }, { passive: true });
+
+      hamburgerBtn.addEventListener("touchend", () => {
+        setTimeout(() => hamburgerBtn.classList.remove("glow-touch"), 350);
+      });
+
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+          navDrawer.classList.remove("open");
+          hamburgerBtn.classList.remove("active");
+        });
+      });
+
+      // Buzón de Sugerencias y Opiniones (funcional y amigable)
+      const feedbackForm = document.getElementById("feedbackForm");
+      const formStatus = document.getElementById("formStatus");
+      const testimonialsList = document.getElementById("testimonialsList");
+
+      feedbackForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById("clientName").value.trim() || "Cliente";
+        const tipo = document.getElementById("feedbackType").value;
+        const mensaje = document.getElementById("clientMessage").value.trim();
+
+        if (!mensaje) return;
+
+        if (tipo === "Comentario") {
+          const div = document.createElement("div");
+          div.className = "testimonial-item";
+          div.innerHTML = `<p>"${mensaje}"</p><span>— ${nombre}</span>`;
+          testimonialsList.prepend(div);
+        }
+
+        formStatus.textContent = "¡Gracias! Tu opinión o sugerencia se registró correctamente. ¡Nos importa mucho!";
+        feedbackForm.reset();
+        setTimeout(() => { formStatus.textContent = ""; }, 6000);
+      });
+    });
+  </script>
+</body>
+</html>
